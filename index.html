@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Nossa Pizza - O sabor que reúne todo mundo. Confira nosso cardápio e ofertas.">
+
+  <title>Nossa Pizza | Sabor de verdade</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="announcement">
+    <span class="pulse"></span>
+    <span>🍕 BEM-VINDO À NOSSA PIZZA!</span>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="header" id="top">
+
+    <a class="brand" href="#top">
+      <span class="brand-mark">NP<span>✦</span></span>
+
+      <span class="brand-name">
+        NOSSA <b>PIZZA</b>
+        <small>FEITA COM CARINHO</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#sobre">Sobre nós</a>
+    </nav>
+
+    <div class="header-actions">
+
+      <button class="cart-top" id="cartOpen">
+        🛒
+        <b>Meu pedido</b>
+        <i id="cartCount">0</i>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle">
+        ☰
+      </button>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-bg"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          ✦ UMA EXPERIÊNCIA DELICIOSA
+        </div>
+
+        <h1>
+          O sabor que<br>
+          <em>reúne</em> todo mundo.
+        </h1>
+
+        <p>
+          Massa no ponto, ingredientes selecionados
+          e aquele sabor que transforma qualquer
+          momento em uma ocasião especial.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#cardapio" class="btn btn-red">
+            Explorar cardápio <span>↗</span>
+          </a>
+
+          <a href="#sobre" class="btn btn-ghost">
+            Conheça nossa história
+          </a>
+
+        </div>
+
+        <div class="hero-proof">
+
+          <div class="proof-avatars">
+            <span>🍕</span>
+            <span>❤️</span>
+            <span>😋</span>
+          </div>
+
+          <div>
+            <b>Feita para compartilhar</b>
+            <small>Seu momento merece uma pizza especial.</small>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-stamp">
+        <span>FEITA COM</span>
+        <b>♥</b>
+        <span>MUITO SABOR</span>
+      </div>
+
+      <div class="hero-bottom">
+        <span>DESCUBRA NOSSO CARDÁPIO</span>
+        <span class="scroll-line"></span>
+        <span>01 / 04</span>
+      </div>
+
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="benefits">
+
+      <div class="benefit">
+        <span class="benefit-icon">🍅</span>
+        <div>
+          <b>Ingredientes selecionados</b>
+          <small>Qualidade em cada pedaço</small>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">🧀</span>
+        <div>
+          <b>Feita com carinho</b>
+          <small>Do preparo até sua mesa</small>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">🍕</span>
+        <div>
+          <b>Para todos os gostos</b>
+          <small>Uma variedade para escolher</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="section menu-section" id="cardapio">
+
+      <div class="section-heading">
+
+        <div>
+          <div class="eyebrow dark-eyebrow">
+            ESCOLHA SUA FAVORITA
+          </div>
+
+          <h2>
+            Um cardápio de<br>
+            <em>dar água na boca.</em>
+          </h2>
+        </div>
+
+        <p>
+          Dos clássicos que todo mundo ama
+          às combinações especiais.
+          Tem sempre um sabor esperando por você.
+        </p>
+
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+
+        <button class="category active" data-category="Todas">
+          Todas ✦
+        </button>
+
+        <button class="category" data-category="Tradicionais">
+          Tradicionais
+        </button>
+
+        <button class="category" data-category="Especiais">
+          Especiais
+        </button>
+
+        <button class="category" data-category="Doces">
+          Doces
+        </button>
+
+        <button class="category" data-category="Bebidas">
+          Bebidas
+        </button>
+
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Produtos carregados pelo app.js -->
+      </div>
+
+      <div class="menu-note">
+        ✦ Cardápio demonstrativo. Produtos e preços serão atualizados.
+      </div>
+
+    </section>
+
+    <!-- OFERTAS -->
+    <section class="offer-section" id="ofertas">
+
+      <div class="offer-photo"></div>
+
+      <div class="offer-content">
+
+        <div class="eyebrow">
+          MOMENTO DE APROVEITAR
+        </div>
+
+        <h2>
+          Uma boa pizza<br>
+          fica ainda melhor<br>
+          com <em>oferta.</em>
+        </h2>
+
+        <p>
+          Combinações especiais para deixar
+          seu momento ainda mais gostoso.
+          Consulte nossas ofertas disponíveis.
+        </p>
+
+        <a href="#cardapio" class="btn btn-light">
+          Ver sabores e ofertas <span>↗</span>
+        </a>
+
+        <div class="offer-tag">
+          OFERTA
+          <b>ESPECIAL</b>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section about-section" id="sobre">
+
+      <div class="about-image">
+        <div class="about-image-label">
+          ♥ FEITA PARA VOCÊ
+        </div>
+      </div>
+
+      <div class="about-copy">
+
+        <div class="eyebrow dark-eyebrow">
+          MAIS QUE UMA PIZZA
+        </div>
+
+        <h2>
+          É sobre os<br>
+          momentos que<br>
+          <em>compartilhamos.</em>
+        </h2>
+
+        <p>
+          Acreditamos que uma pizza gostosa
+          tem o poder de aproximar pessoas.
+          Por isso, cada detalhe importa:
+          o preparo, os ingredientes e o carinho
+          em cada pedido.
+        </p>
+
+        <p class="about-signature">
+          Com carinho, <b>Equipe Nossa Pizza.</b>
+        </p>
+
+        <a href="#cardapio" class="text-link">
+          Descubra seu próximo sabor ↗
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- CHAMADA FINAL -->
+    <section class="closing">
+
+      <div class="closing-star">✦</div>
+
+      <div class="eyebrow">
+        SEU PRÓXIMO MOMENTO FAVORITO
+      </div>
+
+      <h2>
+        Hoje combina<br>
+        com <em>Nossa Pizza.</em>
+      </h2>
+
+      <a href="#cardapio" class="btn btn-red">
+        Escolher minha pizza ↗
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <a class="brand footer-brand" href="#top">
+
+      <span class="brand-mark">
+        NP<span>✦</span>
+      </span>
+
+      <span class="brand-name">
+        NOSSA <b>PIZZA</b>
+        <small>FEITA COM CARINHO</small>
+      </span>
+
+    </a>
+
+    <span>
+      © 2026 Nossa Pizza. Todos os direitos reservados.
+    </span>
+
+    <a href="#top">
+      Voltar ao topo ↑
+    </a>
+
+  </footer>
+
+  <!-- FUNDO DO CARRINHO -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CARRINHO -->
+  <aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-head">
+
+      <div>
+        <small>SEU PEDIDO</small>
+
+        <h3>
+          Minha sacola
+          <span id="cartHeadingCount">(0)</span>
+        </h3>
+      </div>
+
+      <button id="cartClose" class="close-cart">
+        ×
+      </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems">
+
+      <div class="empty-cart">
+        <span>🍕</span>
+        <b>Sua sacola está vazia</b>
+        <small>Escolha uma delícia no cardápio.</small>
+      </div>
+
+    </div>
+
+    <div class="cart-bottom">
+
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <b id="cartTotal">R$ 0,00</b>
+      </div>
+
+      <label for="orderNote">
+        Observações do pedido
+      </label>
+
+      <textarea
+        id="orderNote"
+        placeholder="Ex.: tirar cebola, observações..."
+      ></textarea>
+
+      <button class="btn btn-red checkout" id="checkout">
+        Continuar pedido ↗
+      </button>
+
+      <small class="checkout-hint">
+        O WhatsApp oficial será configurado posteriormente.
+      </small>
+
+    </div>
+
+  </aside>
+
+  <!-- NOTIFICAÇÃO -->
+  <div class="toast" id="toast">
+    Adicionado à sacola!
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
+
