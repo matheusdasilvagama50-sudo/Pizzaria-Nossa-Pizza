@@ -3,410 +3,500 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171717">
-  <meta name="description" content="Nossa Pizza - O sabor que reúne todo mundo. Confira nosso cardápio e ofertas.">
+  <meta name="theme-color" content="#120d0b">
 
-  <title>Nossa Pizza | Sabor de verdade</title>
+  <title>Nossa Pizza | A felicidade tem sabor</title>
+  <meta name="description" content="Peça sua pizza favorita na Nossa Pizza. Confira nosso cardápio, ofertas especiais e faça seu pedido.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Biblioteca de ícones -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
 
   <!-- BARRA SUPERIOR -->
   <div class="announcement">
-    <span class="pulse"></span>
-    <span>🍕 BEM-VINDO À NOSSA PIZZA!</span>
+    <div class="container announcement-content">
+      <span>
+        <i data-lucide="flame"></i>
+        Pizza quentinha, feita especialmente para você!
+      </span>
+      <span class="announcement-right">
+        <i data-lucide="clock"></i>
+        Consulte nosso horário de atendimento
+      </span>
+    </div>
   </div>
 
   <!-- CABEÇALHO -->
-  <header class="header" id="top">
+  <header class="header" id="inicio">
+    <div class="container header-content">
 
-    <a class="brand" href="#top">
-      <span class="brand-mark">NP<span>✦</span></span>
+      <a href="#inicio" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="pizza"></i>
+        </div>
 
-      <span class="brand-name">
-        NOSSA <b>PIZZA</b>
-        <small>FEITA COM CARINHO</small>
-      </span>
-    </a>
+        <div class="brand-text">
+          <strong>NOSSA <span>PIZZA</span></strong>
+          <small>O verdadeiro sabor da felicidade</small>
+        </div>
+      </a>
 
-    <nav class="nav" id="nav">
-      <a href="#inicio">Início</a>
-      <a href="#cardapio">Cardápio</a>
-      <a href="#ofertas">Ofertas</a>
-      <a href="#sobre">Sobre nós</a>
-    </nav>
-
-    <div class="header-actions">
-
-      <button class="cart-top" id="cartOpen">
-        🛒
-        <b>Meu pedido</b>
-        <i id="cartCount">0</i>
+      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Abrir menu">
+        <i data-lucide="menu"></i>
       </button>
 
-      <button class="menu-toggle" id="menuToggle">
-        ☰
+      <nav class="navigation" id="navigation">
+        <a href="#inicio" class="nav-link active">Início</a>
+        <a href="#cardapio" class="nav-link">Cardápio</a>
+        <a href="#ofertas" class="nav-link">Ofertas</a>
+        <a href="#sobre" class="nav-link">Nossa história</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <button class="cart-button" id="openCart">
+        <i data-lucide="shopping-bag"></i>
+        <span>Meu pedido</span>
+        <span class="cart-count" id="cartCount">0</span>
       </button>
 
     </div>
-
   </header>
 
   <main>
 
-    <!-- INÍCIO -->
-    <section class="hero" id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
 
-      <div class="hero-bg"></div>
+      <div class="container hero-content">
 
-      <div class="hero-content">
-
-        <div class="eyebrow">
-          ✦ UMA EXPERIÊNCIA DELICIOSA
-        </div>
-
-        <h1>
-          O sabor que<br>
-          <em>reúne</em> todo mundo.
-        </h1>
-
-        <p>
-          Massa no ponto, ingredientes selecionados
-          e aquele sabor que transforma qualquer
-          momento em uma ocasião especial.
-        </p>
-
-        <div class="hero-buttons">
-
-          <a href="#cardapio" class="btn btn-red">
-            Explorar cardápio <span>↗</span>
-          </a>
-
-          <a href="#sobre" class="btn btn-ghost">
-            Conheça nossa história
-          </a>
-
-        </div>
-
-        <div class="hero-proof">
-
-          <div class="proof-avatars">
-            <span>🍕</span>
-            <span>❤️</span>
-            <span>😋</span>
+        <div class="hero-text" data-reveal>
+          <div class="hero-tag">
+            <i data-lucide="award"></i>
+            FEITA COM CARINHO, SERVIDA COM SABOR
           </div>
 
-          <div>
-            <b>Feita para compartilhar</b>
-            <small>Seu momento merece uma pizza especial.</small>
+          <h1>
+            A felicidade<br>
+            tem sabor de<br>
+            <span>pizza!</span>
+          </h1>
+
+          <p>
+            Ingredientes selecionados, massa especial e aquele sabor
+            que transforma qualquer momento em uma ocasião especial.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#cardapio" class="button button-primary">
+              Ver nosso cardápio
+              <i data-lucide="arrow-right"></i>
+            </a>
+
+            <a href="#sobre" class="button button-outline">
+              Conheça a Nossa Pizza
+            </a>
           </div>
 
+          <div class="hero-trust">
+            <div class="trust-item">
+              <i data-lucide="heart"></i>
+              <span>Feita com carinho</span>
+            </div>
+
+            <div class="trust-item">
+              <i data-lucide="chef-hat"></i>
+              <span>Ingredientes selecionados</span>
+            </div>
+          </div>
         </div>
 
-      </div>
+        <div class="hero-image-area" data-reveal>
+          <div class="hero-image-decoration"></div>
 
-      <div class="hero-stamp">
-        <span>FEITA COM</span>
-        <b>♥</b>
-        <span>MUITO SABOR</span>
+          <img
+            class="hero-pizza-image"
+            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=90"
+            alt="Pizza artesanal recém-assada"
+          >
+
+          <div class="hero-floating-card">
+            <div class="floating-icon">
+              <i data-lucide="flame"></i>
+            </div>
+            <div>
+              <strong>Feita na hora</strong>
+              <small>Mais sabor em cada pedaço</small>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div class="hero-bottom">
-        <span>DESCUBRA NOSSO CARDÁPIO</span>
-        <span class="scroll-line"></span>
-        <span>01 / 04</span>
+        <span>QUALIDADE</span>
+        <span class="hero-bottom-line"></span>
+        <span>SABOR</span>
+        <span class="hero-bottom-line"></span>
+        <span>TRADIÇÃO</span>
       </div>
-
     </section>
 
-    <!-- DIFERENCIAIS -->
+    <!-- BENEFÍCIOS -->
     <section class="benefits">
+      <div class="container benefits-grid">
 
-      <div class="benefit">
-        <span class="benefit-icon">🍅</span>
-        <div>
-          <b>Ingredientes selecionados</b>
-          <small>Qualidade em cada pedaço</small>
+        <div class="benefit-card" data-reveal>
+          <div class="benefit-icon">
+            <i data-lucide="chef-hat"></i>
+          </div>
+          <div>
+            <strong>Preparada na hora</strong>
+            <p>Mais frescor e qualidade.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="benefit">
-        <span class="benefit-icon">🧀</span>
-        <div>
-          <b>Feita com carinho</b>
-          <small>Do preparo até sua mesa</small>
+        <div class="benefit-card" data-reveal>
+          <div class="benefit-icon">
+            <i data-lucide="wheat"></i>
+          </div>
+          <div>
+            <strong>Ingredientes especiais</strong>
+            <p>Selecionados com cuidado.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="benefit">
-        <span class="benefit-icon">🍕</span>
-        <div>
-          <b>Para todos os gostos</b>
-          <small>Uma variedade para escolher</small>
+        <div class="benefit-card" data-reveal>
+          <div class="benefit-icon">
+            <i data-lucide="heart"></i>
+          </div>
+          <div>
+            <strong>Feita com carinho</strong>
+            <p>Sabor em cada detalhe.</p>
+          </div>
         </div>
-      </div>
 
+        <div class="benefit-card" data-reveal>
+          <div class="benefit-icon">
+            <i data-lucide="bike"></i>
+          </div>
+          <div>
+            <strong>Delivery</strong>
+            <p>Consulte nossa entrega.</p>
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- CARDÁPIO -->
-    <section class="section menu-section" id="cardapio">
+    <section class="menu-section section-padding" id="cardapio">
+      <div class="container">
 
-      <div class="section-heading">
-
-        <div>
-          <div class="eyebrow dark-eyebrow">
-            ESCOLHA SUA FAVORITA
+        <div class="section-heading" data-reveal>
+          <div class="section-eyebrow">
+            <i data-lucide="utensils"></i>
+            FEITO PARA VOCÊ
           </div>
 
-          <h2>
-            Um cardápio de<br>
-            <em>dar água na boca.</em>
-          </h2>
+          <h2>Nosso <span>cardápio</span></h2>
+
+          <p>
+            Escolha seu sabor favorito e aproveite uma experiência deliciosa.
+          </p>
         </div>
 
-        <p>
-          Dos clássicos que todo mundo ama
-          às combinações especiais.
-          Tem sempre um sabor esperando por você.
-        </p>
+        <div class="menu-toolbar">
+          <div class="menu-categories" id="menuCategories">
+            <button class="category-button active" data-category="todos">
+              <i data-lucide="grid-2x2"></i>
+              Todos
+            </button>
+
+            <button class="category-button" data-category="tradicionais">
+              <i data-lucide="pizza"></i>
+              Tradicionais
+            </button>
+
+            <button class="category-button" data-category="especiais">
+              <i data-lucide="star"></i>
+              Especiais
+            </button>
+
+            <button class="category-button" data-category="doces">
+              <i data-lucide="candy"></i>
+              Doces
+            </button>
+
+            <button class="category-button" data-category="bebidas">
+              <i data-lucide="glass-water"></i>
+              Bebidas
+            </button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Produtos carregados pelo app.js -->
+        </div>
+
+        <div class="menu-bottom">
+          <span>
+            <i data-lucide="info"></i>
+            Cardápio e valores demonstrativos. Serão atualizados.
+          </span>
+        </div>
 
       </div>
-
-      <div class="category-tabs" id="categoryTabs">
-
-        <button class="category active" data-category="Todas">
-          Todas ✦
-        </button>
-
-        <button class="category" data-category="Tradicionais">
-          Tradicionais
-        </button>
-
-        <button class="category" data-category="Especiais">
-          Especiais
-        </button>
-
-        <button class="category" data-category="Doces">
-          Doces
-        </button>
-
-        <button class="category" data-category="Bebidas">
-          Bebidas
-        </button>
-
-      </div>
-
-      <div class="product-grid" id="productGrid">
-        <!-- Produtos carregados pelo app.js -->
-      </div>
-
-      <div class="menu-note">
-        ✦ Cardápio demonstrativo. Produtos e preços serão atualizados.
-      </div>
-
     </section>
 
     <!-- OFERTAS -->
-    <section class="offer-section" id="ofertas">
+    <section class="offers-section" id="ofertas">
+      <div class="container offers-container">
 
-      <div class="offer-photo"></div>
+        <div class="offers-content" data-reveal>
+          <div class="section-eyebrow light-eyebrow">
+            <i data-lucide="sparkles"></i>
+            MOMENTO ESPECIAL
+          </div>
 
-      <div class="offer-content">
+          <h2>Uma oferta<br>irresistível!</h2>
 
-        <div class="eyebrow">
-          MOMENTO DE APROVEITAR
+          <p>
+            Prepare-se para aproveitar combinações deliciosas
+            e ofertas especiais da Nossa Pizza.
+          </p>
+
+          <a href="#cardapio" class="button button-light">
+            Conferir cardápio
+            <i data-lucide="arrow-right"></i>
+          </a>
         </div>
 
-        <h2>
-          Uma boa pizza<br>
-          fica ainda melhor<br>
-          com <em>oferta.</em>
-        </h2>
+        <div class="offers-visual" data-reveal>
+          <div class="offer-circle">
+            <span>OFERTAS</span>
+            <strong>ESPECIAIS</strong>
+            <small>Nossa Pizza</small>
+          </div>
 
-        <p>
-          Combinações especiais para deixar
-          seu momento ainda mais gostoso.
-          Consulte nossas ofertas disponíveis.
-        </p>
-
-        <a href="#cardapio" class="btn btn-light">
-          Ver sabores e ofertas <span>↗</span>
-        </a>
-
-        <div class="offer-tag">
-          OFERTA
-          <b>ESPECIAL</b>
+          <img
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=90"
+            alt="Pizza especial"
+          >
         </div>
 
       </div>
-
     </section>
 
     <!-- SOBRE -->
-    <section class="section about-section" id="sobre">
+    <section class="about-section section-padding" id="sobre">
+      <div class="container about-grid">
 
-      <div class="about-image">
-        <div class="about-image-label">
-          ♥ FEITA PARA VOCÊ
+        <div class="about-image" data-reveal>
+          <img
+            src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=1000&q=90"
+            alt="Pizza artesanal sendo preparada"
+          >
+
+          <div class="about-image-label">
+            <i data-lucide="heart"></i>
+            <span>O sabor que aproxima pessoas</span>
+          </div>
         </div>
-      </div>
 
-      <div class="about-copy">
+        <div class="about-content" data-reveal>
+          <div class="section-eyebrow">
+            <i data-lucide="book-heart"></i>
+            NOSSA HISTÓRIA
+          </div>
 
-        <div class="eyebrow dark-eyebrow">
-          MAIS QUE UMA PIZZA
+          <h2>Mais que uma pizza.<br><span>Uma experiência.</span></h2>
+
+          <p>
+            A Nossa Pizza acredita que os melhores momentos
+            acontecem ao redor de uma boa mesa.
+          </p>
+
+          <p>
+            Cada detalhe importa: a escolha dos ingredientes,
+            o preparo cuidadoso e o prazer de compartilhar
+            algo realmente delicioso.
+          </p>
+
+          <div class="about-points">
+            <div>
+              <i data-lucide="check-circle-2"></i>
+              Qualidade em cada detalhe
+            </div>
+
+            <div>
+              <i data-lucide="check-circle-2"></i>
+              Sabor para todos os momentos
+            </div>
+
+            <div>
+              <i data-lucide="check-circle-2"></i>
+              Atendimento com carinho
+            </div>
+          </div>
+
+          <a href="#cardapio" class="button button-primary">
+            Quero experimentar
+            <i data-lucide="arrow-right"></i>
+          </a>
         </div>
 
-        <h2>
-          É sobre os<br>
-          momentos que<br>
-          <em>compartilhamos.</em>
-        </h2>
-
-        <p>
-          Acreditamos que uma pizza gostosa
-          tem o poder de aproximar pessoas.
-          Por isso, cada detalhe importa:
-          o preparo, os ingredientes e o carinho
-          em cada pedido.
-        </p>
-
-        <p class="about-signature">
-          Com carinho, <b>Equipe Nossa Pizza.</b>
-        </p>
-
-        <a href="#cardapio" class="text-link">
-          Descubra seu próximo sabor ↗
-        </a>
-
       </div>
-
     </section>
 
     <!-- CHAMADA FINAL -->
-    <section class="closing">
+    <section class="closing-section">
+      <div class="container closing-content" data-reveal>
+        <div class="closing-icon">
+          <i data-lucide="pizza"></i>
+        </div>
 
-      <div class="closing-star">✦</div>
+        <h2>Seu próximo momento<br>delicioso começa aqui.</h2>
 
-      <div class="eyebrow">
-        SEU PRÓXIMO MOMENTO FAVORITO
+        <p>Escolha sua pizza favorita e aproveite!</p>
+
+        <a href="#cardapio" class="button button-primary">
+          Fazer meu pedido
+          <i data-lucide="arrow-right"></i>
+        </a>
       </div>
-
-      <h2>
-        Hoje combina<br>
-        com <em>Nossa Pizza.</em>
-      </h2>
-
-      <a href="#cardapio" class="btn btn-red">
-        Escolher minha pizza ↗
-      </a>
-
     </section>
 
   </main>
 
-  <!-- RODAPÉ -->
-  <footer class="footer">
+  <!-- CONTATO / RODAPÉ -->
+  <footer class="footer" id="contato">
+    <div class="container footer-grid">
 
-    <a class="brand footer-brand" href="#top">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand">
+          <div class="brand-icon">
+            <i data-lucide="pizza"></i>
+          </div>
 
-      <span class="brand-mark">
-        NP<span>✦</span>
-      </span>
+          <div class="brand-text">
+            <strong>NOSSA <span>PIZZA</span></strong>
+            <small>O verdadeiro sabor da felicidade</small>
+          </div>
+        </a>
 
-      <span class="brand-name">
-        NOSSA <b>PIZZA</b>
-        <small>FEITA COM CARINHO</small>
-      </span>
+        <p>
+          Momentos especiais merecem uma pizza especial.
+          Conte com a Nossa Pizza!
+        </p>
+      </div>
 
-    </a>
+      <div class="footer-column">
+        <h3>Navegação</h3>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#sobre">Nossa história</a>
+      </div>
 
-    <span>
-      © 2026 Nossa Pizza. Todos os direitos reservados.
-    </span>
+      <div class="footer-column">
+        <h3>Atendimento</h3>
+        <span><i data-lucide="clock"></i> Horários a confirmar</span>
+        <span><i data-lucide="map-pin"></i> Endereço a confirmar</span>
+        <span><i data-lucide="phone"></i> Telefone a configurar</span>
+      </div>
 
-    <a href="#top">
-      Voltar ao topo ↑
-    </a>
+      <div class="footer-column">
+        <h3>Redes sociais</h3>
+        <a href="#" aria-label="Instagram">
+          <i data-lucide="instagram"></i>
+          Instagram
+        </a>
+        <a href="#" aria-label="WhatsApp">
+          <i data-lucide="message-circle"></i>
+          WhatsApp
+        </a>
+      </div>
 
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <span>© 2026 Nossa Pizza. Todos os direitos reservados.</span>
+        <span>Feito com <i data-lucide="heart"></i> e muito sabor.</span>
+      </div>
+    </div>
   </footer>
 
+  <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+  <button class="floating-cart" id="floatingCart" aria-label="Abrir carrinho">
+    <i data-lucide="shopping-bag"></i>
+    <span class="floating-cart-count" id="floatingCartCount">0</span>
+  </button>
+
   <!-- FUNDO DO CARRINHO -->
-  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-backdrop" id="cartBackdrop"></div>
 
   <!-- CARRINHO -->
   <aside class="cart-drawer" id="cartDrawer">
-
-    <div class="cart-head">
-
+    <div class="cart-header">
       <div>
-        <small>SEU PEDIDO</small>
-
-        <h3>
-          Minha sacola
-          <span id="cartHeadingCount">(0)</span>
-        </h3>
+        <span class="cart-header-label">SEU PEDIDO</span>
+        <h2>Minha sacola</h2>
       </div>
 
-      <button id="cartClose" class="close-cart">
-        ×
+      <button class="cart-close" id="closeCart" aria-label="Fechar carrinho">
+        <i data-lucide="x"></i>
       </button>
-
     </div>
 
     <div class="cart-items" id="cartItems">
-
-      <div class="empty-cart">
-        <span>🍕</span>
-        <b>Sua sacola está vazia</b>
-        <small>Escolha uma delícia no cardápio.</small>
-      </div>
-
+      <!-- Itens inseridos pelo app.js -->
     </div>
 
-    <div class="cart-bottom">
-
-      <div class="subtotal">
+    <div class="cart-footer">
+      <div class="cart-subtotal">
         <span>Subtotal</span>
-        <b id="cartTotal">R$ 0,00</b>
+        <strong id="cartSubtotal">R$ 0,00</strong>
       </div>
 
-      <label for="orderNote">
-        Observações do pedido
-      </label>
-
+      <label for="orderNotes">Observações do pedido</label>
       <textarea
-        id="orderNote"
-        placeholder="Ex.: tirar cebola, observações..."
+        id="orderNotes"
+        placeholder="Ex.: tirar cebola, entregar na portaria..."
       ></textarea>
 
-      <button class="btn btn-red checkout" id="checkout">
-        Continuar pedido ↗
+      <button class="button button-primary checkout-button" id="checkoutButton">
+        Continuar pedido
+        <i data-lucide="arrow-right"></i>
       </button>
 
-      <small class="checkout-hint">
-        O WhatsApp oficial será configurado posteriormente.
+      <small class="cart-disclaimer">
+        Entrega e pagamento serão confirmados no atendimento.
       </small>
-
     </div>
-
   </aside>
 
   <!-- NOTIFICAÇÃO -->
   <div class="toast" id="toast">
-    Adicionado à sacola!
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">Adicionado ao carrinho!</span>
   </div>
 
-  <!-- JAVASCRIPT -->
   <script src="app.js"></script>
+
+  <script>
+    // Ativa os ícones Lucide
+    lucide.createIcons();
+  </script>
 
 </body>
 </html>
-
