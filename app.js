@@ -1,577 +1,612 @@
-// ==========================================
-// NOSSA PIZZA - SISTEMA DO CARDÁPIO
-// ==========================================
+/* =========================================
+   NOSSA PIZZA — APP.JS
+   Sistema de cardápio e carrinho
+========================================= */
 
-// PRODUTOS DEMONSTRATIVOS
-// Os preços e produtos serão atualizados
-// quando recebermos o cardápio oficial.
+document.addEventListener("DOMContentLoaded", () => {
 
-const products = [
+  /* =========================================
+     PRODUTOS
+  ========================================= */
 
-  {
-    id: 1,
-    name: "Calabresa",
-    category: "Tradicionais",
-    description: "Calabresa fatiada, cebola e muçarela derretida.",
-    price: 39.90,
-    image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=80",
-    tag: "CLÁSSICA"
-  },
+  const products = [
+    {
+      id: 1,
+      name: "Pizza Calabresa",
+      category: "tradicionais",
+      description: "Molho especial, mussarela, calabresa e cebola.",
+      price: 39.90,
+      image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85",
+      badge: "MAIS PEDIDA"
+    },
+    {
+      id: 2,
+      name: "Pizza Margherita",
+      category: "tradicionais",
+      description: "Mussarela, tomate fresco, manjericão e molho especial.",
+      price: 42.90,
+      image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",
+      badge: ""
+    },
+    {
+      id: 3,
+      name: "Pizza Pepperoni",
+      category: "especiais",
+      description: "Mussarela especial, pepperoni e molho artesanal.",
+      price: 49.90,
+      image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=85",
+      badge: "ESPECIAL"
+    },
+    {
+      id: 4,
+      name: "Quatro Queijos",
+      category: "especiais",
+      description: "Uma combinação deliciosa de quatro queijos.",
+      price: 47.90,
+      image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=85",
+      badge: ""
+    },
+    {
+      id: 5,
+      name: "Chocolate",
+      category: "doces",
+      description: "Chocolate cremoso e uma massa deliciosa.",
+      price: 44.90,
+      image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85",
+      badge: "DOCE"
+    },
+    {
+      id: 6,
+      name: "Romeu e Julieta",
+      category: "doces",
+      description: "A combinação perfeita de queijo e goiabada.",
+      price: 45.90,
+      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85",
+      badge: ""
+    },
+    {
+      id: 7,
+      name: "Refrigerante",
+      category: "bebidas",
+      description: "Bebida gelada para acompanhar sua pizza.",
+      price: 8.00,
+      image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=700&q=85",
+      badge: ""
+    },
+    {
+      id: 8,
+      name: "Suco Natural",
+      category: "bebidas",
+      description: "Uma bebida refrescante para acompanhar seu pedido.",
+      price: 10.00,
+      image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=85",
+      badge: ""
+    }
+  ];
 
-  {
-    id: 2,
-    name: "Margherita",
-    category: "Tradicionais",
-    description: "Muçarela, tomate fresco e manjericão.",
-    price: 42.90,
-    image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80"
-  },
+  /* =========================================
+     ELEMENTOS
+  ========================================= */
 
-  {
-    id: 3,
-    name: "Pepperoni",
-    category: "Especiais",
-    description: "Pepperoni especial e uma generosa camada de queijo.",
-    price: 49.90,
-    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80",
-    tag: "QUERIDINHA"
-  },
+  const productsGrid = document.getElementById("productsGrid");
+  const categoriesContainer = document.getElementById("menuCategories");
 
-  {
-    id: 4,
-    name: "Quatro Queijos",
-    category: "Especiais",
-    description: "Uma combinação cremosa de quatro queijos.",
-    price: 48.90,
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"
-  },
+  const cartDrawer = document.getElementById("cartDrawer");
+  const cartBackdrop = document.getElementById("cartBackdrop");
 
-  {
-    id: 5,
-    name: "Chocolate",
-    category: "Doces",
-    description: "Chocolate cremoso para adoçar seu momento.",
-    price: 44.90,
-    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
-    tag: "DOCE TENTAÇÃO"
-  },
+  const cartItemsContainer = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const floatingCartCount = document.getElementById("floatingCartCount");
 
-  {
-    id: 6,
-    name: "Romeu e Julieta",
-    category: "Doces",
-    description: "O encontro delicioso de queijo e goiabada.",
-    price: 43.90,
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
-  },
+  const cartSubtotal = document.getElementById("cartSubtotal");
 
-  {
-    id: 7,
-    name: "Refrigerante",
-    category: "Bebidas",
-    description: "Bebida gelada para acompanhar sua pizza.",
-    price: 8.00,
-    image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=700&q=80"
-  },
+  const openCartButton = document.getElementById("openCart");
+  const floatingCartButton = document.getElementById("floatingCart");
+  const closeCartButton = document.getElementById("closeCart");
 
-  {
-    id: 8,
-    name: "Suco Natural",
-    category: "Bebidas",
-    description: "Uma opção refrescante para seu pedido.",
-    price: 9.00,
-    image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80"
+  const checkoutButton = document.getElementById("checkoutButton");
+
+  const toast = document.getElementById("toast");
+  const toastMessage = document.getElementById("toastMessage");
+
+  const mobileMenuButton = document.getElementById("mobileMenuButton");
+  const navigation = document.getElementById("navigation");
+
+  const orderNotes = document.getElementById("orderNotes");
+
+  let cart = [];
+  let activeCategory = "todos";
+  let toastTimeout;
+
+  /* =========================================
+     UTILIDADES
+  ========================================= */
+
+  function formatMoney(value) {
+    return value.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
   }
 
-];
+  function refreshIcons() {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
 
+  function showToast(message) {
+    toastMessage.textContent = message;
 
-// ==========================================
-// CONFIGURAÇÕES
-// ==========================================
+    toast.classList.add("show");
 
-const money = value => {
+    clearTimeout(toastTimeout);
 
-  return value.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2600);
+  }
 
-};
+  /* =========================================
+     RENDERIZAÇÃO DO CARDÁPIO
+  ========================================= */
 
-let cart = [];
+  function renderProducts() {
 
+    const filteredProducts = activeCategory === "todos"
+      ? products
+      : products.filter(product => product.category === activeCategory);
 
-// ==========================================
-// ELEMENTOS
-// ==========================================
+    productsGrid.innerHTML = "";
 
-const grid = document.getElementById("productGrid");
+    if (filteredProducts.length === 0) {
+      productsGrid.innerHTML = `
+        <div class="cart-empty">
+          <i data-lucide="pizza"></i>
+          <strong>Nenhum produto encontrado</strong>
+          <p>Em breve teremos novidades!</p>
+        </div>
+      `;
 
-const cartDrawer = document.getElementById("cartDrawer");
+      refreshIcons();
+      return;
+    }
 
-const overlay = document.getElementById("cartOverlay");
+    filteredProducts.forEach((product, index) => {
 
+      const card = document.createElement("article");
 
-// ==========================================
-// MOSTRAR PRODUTOS
-// ==========================================
+      card.className = "product-card";
+      card.style.animationDelay = `${index * 70}ms`;
 
-function renderProducts(category = "Todas") {
+      card.innerHTML = `
+        <div class="product-image-container">
 
-  const list = category === "Todas"
-    ? products
-    : products.filter(product => product.category === category);
-
-  grid.innerHTML = list.map(product => `
-
-    <article class="product-card">
-
-      <div class="product-image">
-
-        <img
-          src="${product.image}"
-          alt="${product.name}"
-          loading="lazy"
-        >
-
-        ${
-          product.tag
-            ? `<span class="product-tag">${product.tag}</span>`
-            : ""
-        }
-
-      </div>
-
-      <div class="product-info">
-
-        <span class="product-category">
-          ${product.category.toUpperCase()}
-        </span>
-
-        <h3>${product.name}</h3>
-
-        <p>${product.description}</p>
-
-        <div class="product-bottom">
-
-          <span class="price">
-
-            ${money(product.price)}
-
-            <small>Preço demonstrativo</small>
-
-          </span>
-
-          <button
-            class="add-btn"
-            data-add="${product.id}"
-            aria-label="Adicionar ${product.name}"
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            loading="lazy"
           >
-            +
-          </button>
+
+          ${
+            product.badge
+              ? `<span class="product-badge">${product.badge}</span>`
+              : ""
+          }
 
         </div>
 
-      </div>
+        <div class="product-info">
 
-    </article>
+          <h3>${product.name}</h3>
 
-  `).join("");
+          <p>${product.description}</p>
 
-}
+          <div class="product-bottom">
 
+            <span class="product-price">
+              ${formatMoney(product.price)}
+            </span>
 
-// ==========================================
-// ADICIONAR AO CARRINHO
-// ==========================================
+            <button
+              class="product-add-button"
+              data-add="${product.id}"
+              aria-label="Adicionar ${product.name} ao carrinho"
+            >
+              <i data-lucide="plus"></i>
+            </button>
 
-function addToCart(id) {
+          </div>
 
-  const product = products.find(
-    product => product.id === id
-  );
+        </div>
+      `;
 
-  if (!product) return;
-
-  const existing = cart.find(
-    item => item.id === id
-  );
-
-  if (existing) {
-
-    existing.qty++;
-
-  } else {
-
-    cart.push({
-      ...product,
-      qty: 1
+      productsGrid.appendChild(card);
     });
 
+    refreshIcons();
   }
 
-  renderCart();
+  /* =========================================
+     CATEGORIAS
+  ========================================= */
 
-  showToast(`${product.name} adicionado à sacola!`);
+  categoriesContainer.addEventListener("click", event => {
 
-}
-
-
-// ==========================================
-// ALTERAR QUANTIDADE
-// ==========================================
-
-function changeQty(id, amount) {
-
-  const item = cart.find(
-    product => product.id === id
-  );
-
-  if (!item) return;
-
-  item.qty += amount;
-
-  if (item.qty <= 0) {
-
-    cart = cart.filter(
-      product => product.id !== id
-    );
-
-  }
-
-  renderCart();
-
-}
-
-
-// ==========================================
-// ATUALIZAR CARRINHO
-// ==========================================
-
-function renderCart() {
-
-  const count = cart.reduce(
-    (total, item) => total + item.qty,
-    0
-  );
-
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.qty,
-    0
-  );
-
-  document.getElementById("cartCount").textContent = count;
-
-  document.getElementById("cartHeadingCount").textContent =
-    `(${count})`;
-
-  document.getElementById("cartTotal").textContent =
-    money(total);
-
-
-  const container = document.getElementById("cartItems");
-
-
-  if (cart.length === 0) {
-
-    container.innerHTML = `
-
-      <div class="empty-cart">
-
-        <span>🍕</span>
-
-        <b>Sua sacola está vazia</b>
-
-        <small>Escolha uma delícia no cardápio.</small>
-
-      </div>
-
-    `;
-
-    return;
-
-  }
-
-
-  container.innerHTML = cart.map(item => `
-
-    <div class="cart-row">
-
-      <img
-        src="${item.image}"
-        alt="${item.name}"
-      >
-
-      <div class="cart-row-main">
-
-        <b>${item.name}</b>
-
-        <small>${money(item.price)} cada</small>
-
-      </div>
-
-      <div class="qty">
-
-        <button
-          data-minus="${item.id}"
-          aria-label="Diminuir quantidade"
-        >
-          −
-        </button>
-
-        <span>${item.qty}</span>
-
-        <button
-          data-plus="${item.id}"
-          aria-label="Aumentar quantidade"
-        >
-          +
-        </button>
-
-      </div>
-
-    </div>
-
-  `).join("");
-
-}
-
-
-// ==========================================
-// ABRIR E FECHAR CARRINHO
-// ==========================================
-
-function openCart() {
-
-  cartDrawer.classList.add("open");
-
-  overlay.classList.add("open");
-
-  document.body.style.overflow = "hidden";
-
-}
-
-
-function closeCart() {
-
-  cartDrawer.classList.remove("open");
-
-  overlay.classList.remove("open");
-
-  document.body.style.overflow = "";
-
-}
-
-
-document.getElementById("cartOpen")
-  .addEventListener("click", openCart);
-
-
-document.getElementById("cartClose")
-  .addEventListener("click", closeCart);
-
-
-overlay.addEventListener("click", closeCart);
-
-
-document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") {
-
-    closeCart();
-
-  }
-
-});
-
-
-// ==========================================
-// NOTIFICAÇÃO
-// ==========================================
-
-let toastTimer;
-
-function showToast(message) {
-
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-
-    toast.classList.remove("show");
-
-  }, 1900);
-
-}
-
-
-// ==========================================
-// FILTROS DE CATEGORIAS
-// ==========================================
-
-document.getElementById("categoryTabs")
-  .addEventListener("click", event => {
-
-    const button = event.target.closest("[data-category]");
+    const button = event.target.closest(".category-button");
 
     if (!button) return;
 
-    document.querySelectorAll(".category")
-      .forEach(element => {
+    const category = button.dataset.category;
 
-        element.classList.remove("active");
+    if (!category) return;
 
-      });
+    activeCategory = category;
+
+    document.querySelectorAll(".category-button").forEach(item => {
+      item.classList.remove("active");
+    });
 
     button.classList.add("active");
 
-    renderProducts(button.dataset.category);
+    renderProducts();
 
   });
 
+  /* =========================================
+     ADICIONAR PRODUTO
+  ========================================= */
 
-// ==========================================
-// BOTÕES DE ADICIONAR
-// ==========================================
+  productsGrid.addEventListener("click", event => {
 
-grid.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
 
-  const button = event.target.closest("[data-add]");
+    if (!button) return;
 
-  if (!button) return;
+    const productId = Number(button.dataset.add);
 
-  addToCart(Number(button.dataset.add));
+    const product = products.find(item => item.id === productId);
 
-});
+    if (!product) return;
 
+    const existingItem = cart.find(item => item.id === productId);
 
-// ==========================================
-// QUANTIDADES DO CARRINHO
-// ==========================================
-
-document.getElementById("cartItems")
-  .addEventListener("click", event => {
-
-    const minus = event.target.closest("[data-minus]");
-
-    const plus = event.target.closest("[data-plus]");
-
-    if (minus) {
-
-      changeQty(Number(minus.dataset.minus), -1);
-
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push({
+        ...product,
+        quantity: 1
+      });
     }
 
-    if (plus) {
+    updateCart();
 
-      changeQty(Number(plus.dataset.plus), 1);
+    showToast(`${product.name} adicionado ao pedido!`);
 
-    }
+    button.style.transform = "scale(.85)";
 
-  });
-
-
-// ==========================================
-// MENU MOBILE
-// ==========================================
-
-document.getElementById("menuToggle")
-  .addEventListener("click", () => {
-
-    document.getElementById("nav")
-      .classList.toggle("open");
+    setTimeout(() => {
+      button.style.transform = "";
+    }, 180);
 
   });
 
+  /* =========================================
+     ATUALIZAR CARRINHO
+  ========================================= */
 
-document.querySelectorAll(".nav a")
-  .forEach(link => {
+  function updateCart() {
 
-    link.addEventListener("click", () => {
+    const totalQuantity = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
 
-      document.getElementById("nav")
-        .classList.remove("open");
+    const subtotal = cart.reduce(
+      (total, item) => total + item.price * item.quantity,
+      0
+    );
 
-    });
+    cartCount.textContent = totalQuantity;
+    floatingCartCount.textContent = totalQuantity;
 
-  });
+    cartSubtotal.textContent = formatMoney(subtotal);
 
+    renderCartItems();
 
-// ==========================================
-// FINALIZAR PEDIDO
-// ==========================================
+  }
 
-document.getElementById("checkout")
-  .addEventListener("click", () => {
+  /* =========================================
+     RENDERIZAR ITENS DO CARRINHO
+  ========================================= */
+
+  function renderCartItems() {
+
+    cartItemsContainer.innerHTML = "";
 
     if (cart.length === 0) {
 
-      showToast("Adicione um produto antes de continuar.");
+      cartItemsContainer.innerHTML = `
+        <div class="cart-empty">
+          <i data-lucide="shopping-bag"></i>
 
+          <strong>Sua sacola está vazia</strong>
+
+          <p>Escolha uma pizza deliciosa para começar!</p>
+        </div>
+      `;
+
+      refreshIcons();
       return;
-
     }
 
-    showToast(
-      "Carrinho pronto! O WhatsApp será configurado depois."
-    );
+    cart.forEach(item => {
 
-  });
+      const cartItem = document.createElement("div");
 
+      cartItem.className = "cart-item";
 
-// ==========================================
-// ANIMAÇÕES AO ROLAR A PÁGINA
-// ==========================================
+      cartItem.innerHTML = `
+        <img
+          src="${item.image}"
+          alt="${item.name}"
+        >
 
-const observer = new IntersectionObserver(
+        <div class="cart-item-info">
 
-  entries => {
+          <h4>${item.name}</h4>
 
-    entries.forEach(entry => {
+          <p>${formatMoney(item.price * item.quantity)}</p>
 
-      if (entry.isIntersecting) {
+          <div class="cart-item-controls">
 
-        entry.target.classList.add("visible");
+            <button
+              data-decrease="${item.id}"
+              aria-label="Diminuir quantidade"
+            >
+              <i data-lucide="minus"></i>
+            </button>
 
-        observer.unobserve(entry.target);
+            <span>${item.quantity}</span>
 
-      }
+            <button
+              data-increase="${item.id}"
+              aria-label="Aumentar quantidade"
+            >
+              <i data-lucide="plus"></i>
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+      cartItemsContainer.appendChild(cartItem);
 
     });
 
-  },
-
-  {
-    threshold: 0.12
+    refreshIcons();
   }
 
-);
+  /* =========================================
+     CONTROLES DO CARRINHO
+  ========================================= */
 
+  cartItemsContainer.addEventListener("click", event => {
 
-document.querySelectorAll(
-  ".section-heading, .product-card, .offer-content, .about-copy, .closing"
-).forEach(element => {
+    const increaseButton = event.target.closest("[data-increase]");
+    const decreaseButton = event.target.closest("[data-decrease]");
 
-  element.classList.add("reveal");
+    if (increaseButton) {
 
-  observer.observe(element);
+      const id = Number(increaseButton.dataset.increase);
+
+      const item = cart.find(product => product.id === id);
+
+      if (item) {
+        item.quantity++;
+      }
+
+      updateCart();
+      return;
+    }
+
+    if (decreaseButton) {
+
+      const id = Number(decreaseButton.dataset.decrease);
+
+      const item = cart.find(product => product.id === id);
+
+      if (!item) return;
+
+      item.quantity--;
+
+      if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+      }
+
+      updateCart();
+    }
+
+  });
+
+  /* =========================================
+     ABRIR E FECHAR CARRINHO
+  ========================================= */
+
+  function openCart() {
+
+    cartDrawer.classList.add("open");
+    cartBackdrop.classList.add("open");
+
+    document.body.classList.add("cart-open");
+
+  }
+
+  function closeCart() {
+
+    cartDrawer.classList.remove("open");
+    cartBackdrop.classList.remove("open");
+
+    document.body.classList.remove("cart-open");
+
+  }
+
+  openCartButton.addEventListener("click", openCart);
+
+  floatingCartButton.addEventListener("click", openCart);
+
+  closeCartButton.addEventListener("click", closeCart);
+
+  cartBackdrop.addEventListener("click", closeCart);
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+      closeCart();
+      navigation.classList.remove("open");
+    }
+
+  });
+
+  /* =========================================
+     CHECKOUT
+  ========================================= */
+
+  checkoutButton.addEventListener("click", () => {
+
+    if (cart.length === 0) {
+      showToast("Adicione algum produto primeiro!");
+      return;
+    }
+
+    showToast("O WhatsApp será configurado após recebermos os contatos da pizzaria.");
+
+  });
+
+  /* =========================================
+     MENU MOBILE
+  ========================================= */
+
+  mobileMenuButton.addEventListener("click", () => {
+
+    navigation.classList.toggle("open");
+
+    const isOpen = navigation.classList.contains("open");
+
+    mobileMenuButton.innerHTML = isOpen
+      ? '<i data-lucide="x"></i>'
+      : '<i data-lucide="menu"></i>';
+
+    mobileMenuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Fechar menu" : "Abrir menu"
+    );
+
+    refreshIcons();
+
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navigation.classList.remove("open");
+
+      mobileMenuButton.innerHTML = '<i data-lucide="menu"></i>';
+
+      refreshIcons();
+
+    });
+
+  });
+
+  /* =========================================
+     ANIMAÇÕES DE ENTRADA
+  ========================================= */
+
+  const revealElements = document.querySelectorAll("[data-reveal]");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("revealed");
+
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(element => {
+      element.classList.add("revealed");
+    });
+
+  }
+
+  /* =========================================
+     NAVEGAÇÃO ATIVA
+  ========================================= */
+
+  const sections = document.querySelectorAll(
+    "main section[id], #inicio"
+  );
+
+  if ("IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (!entry.isIntersecting) return;
+
+        const sectionId = entry.target.id;
+
+        document.querySelectorAll(".nav-link").forEach(link => {
+
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${sectionId}`
+          );
+
+        });
+
+      });
+
+    }, {
+      rootMargin: "-35% 0px -55% 0px"
+    });
+
+    sections.forEach(section => {
+      sectionObserver.observe(section);
+    });
+
+  }
+
+  /* =========================================
+     INICIALIZAÇÃO
+  ========================================= */
+
+  renderProducts();
+
+  updateCart();
+
+  refreshIcons();
 
 });
-
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-
-renderProducts();
-
-renderCart();
-
-console.log("🍕 Nossa Pizza carregada com sucesso!");
-
